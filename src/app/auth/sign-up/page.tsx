@@ -15,6 +15,10 @@ export default function SignUp() {
             password: ''
         }
     })
+
+    const onSubmit=()=>{
+        console.log("yooo")
+    }
     return (
         <Card>
             <CardHeader>
@@ -22,7 +26,7 @@ export default function SignUp() {
                 <CardDescription>Create an account and Get Started</CardDescription>
             </CardHeader>
             <CardContent>
-                <form>
+                <form onSubmit={form.handleSubmit(onSubmit)}>
                     <FieldGroup>
                         <Controller
                             name="name"
@@ -33,6 +37,7 @@ export default function SignUp() {
                                         Full Name
                                     </FieldLabel>
                                     <Input
+                                       aria-invalid={fieldState.invalid}
                                         placeholder="Jhon doe"
                                         {...field}
                                     />
@@ -51,6 +56,7 @@ export default function SignUp() {
                                         Email
                                     </FieldLabel>
                                     <Input
+                                     aria-invalid={fieldState.invalid}
                                         placeholder="abc@gmail.com"
                                         {...field}
                                     />
@@ -69,6 +75,7 @@ export default function SignUp() {
                                         Password
                                     </FieldLabel>
                                     <Input
+                                     aria-invalid={fieldState.invalid}
                                         placeholder="Jhon doe"
                                         {...field}
                                     />
