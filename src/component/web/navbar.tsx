@@ -1,16 +1,17 @@
 import { buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Navbar() {
     return (
-        <nav className="w-full py-5 flex items-center justify-between">
-            <div className="flex item-center gap-8">
+        <nav className="sticky top-0 z-50 w-full py-4 flex items-center justify-between border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+            <div className="flex items-center gap-8">
                 <Link href='/'>
                     <h1 className="text-3xl font-bold">
                         Next <span className="text-blue-500">pro</span></h1>
                 </Link>
             </div>
-            <div className="flex item-center gap-2">
+            <div className="hidden md:flex flex-1 items-center justify-center gap-2">
                 <Link href="/about" className={buttonVariants({
                     variant: "ghost"
                 })}
@@ -25,11 +26,12 @@ export function Navbar() {
                     variant: "ghost"
                 })}>Contact</Link>
             </div>
-            <div className="flex item-center gap-2">
-                <Link href="/sign" className={buttonVariants()}>SignUp</Link>
+            <div className="flex items-center gap-2">
+                <Link href="/auth/sign-up" className={buttonVariants()}>SignUp</Link>
                 <Link href="/contact" className={buttonVariants({
                     variant: "outline"
                 })}>Login</Link>
+                <ThemeToggle/>
 
             </div>
 
